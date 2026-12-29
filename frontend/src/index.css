@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-ink: #0d0a1a;
+  --color-ink-soft: #1e1340;
+  --color-brand: #6c3bff;
+  --color-brand-dark: #5225c6;
+  --color-brand-bright: #7c52f5;
+  --color-violet-soft: #f4f1ff;
+  --color-lavender-tint: #ece9fb;
+  --color-lavender-border: #d9ccff;
+  --color-pink-pop: #e91e8c;
+  --color-emerald-live: #059669;
+  --color-mint-glow: #13c68d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0d0a1a;
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.bg-hero-glow {
+  background:
+    radial-gradient(62% 55% at 18% 12%, rgba(124, 82, 245, 0.16) 0%, rgba(124, 82, 245, 0) 68%),
+    radial-gradient(48% 52% at 88% 16%, rgba(233, 30, 140, 0.11) 0%, rgba(233, 30, 140, 0) 66%),
+    radial-gradient(40% 40% at 55% 88%, rgba(19, 198, 141, 0.08) 0%, rgba(19, 198, 141, 0) 68%),
+    #ffffff;
+}
+
+.bg-violet-grid {
+  background-image:
+    linear-gradient(to right, rgba(108, 59, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(108, 59, 255, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(105deg, #6c3bff 0%, #9333ea 52%, #e91e8c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient-brand {
+  background: linear-gradient(135deg, #6c3bff 0%, #7c3aed 55%, #5225c6 100%);
+  box-shadow: 0 12px 28px -10px rgba(108, 59, 255, 0.55);
+}
+
+.btn-gradient-brand:hover {
+  background: linear-gradient(135deg, #7c52f5 0%, #6c3bff 55%, #5a2fc6 100%);
+  box-shadow: 0 16px 34px -10px rgba(108, 59, 255, 0.65);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
